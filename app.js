@@ -19,6 +19,9 @@ const collections = {
   sorelle: { title: 'Sorelle Collection', description: 'Deep plum, forest green, patterned fabric, and standout carry options.', products: ['aurelia', 'mirelle', 'celestia'] },
 };
 
+// E-wallet payment details: replace with your real number
+const EWALLET = { number: '0912 345 6789', name: 'Likha Lokal' };
+
 const app = document.querySelector('#app');
 const storageKeys = { cart: 'likha-static-cart', orders: 'likha-static-orders', lastOrder: 'likha-static-last-order' };
 const readStorage = (key, fallback) => {
@@ -96,11 +99,11 @@ function benefitsPage() {
 }
 
 function howPage() {
-  return `<main><section class="page-hero how-hero"><div class="eyebrow">NO GUESSWORK, JUST GOOD BAGS</div><h1>From your screen<br>to your <em>doorstep.</em></h1><p>Here’s the simple flow, so you know exactly what happens after you find your favorite.</p></section><section class="section how-detail"><div class="flow-step"><span>01</span><div class="flow-icon">⌕</div><div><h2>Choose your bag</h2><p>Browse our collection, pick the pieces you love, and add them to your shopping bag.</p></div></div><div class="flow-step"><span>02</span><div class="flow-icon">♡</div><div><h2>Place your order</h2><p>Enter your full name, contact number, email, and delivery address. Choose cash on delivery or e-wallet.</p></div></div><div class="flow-step"><span>03</span><div class="flow-icon">✿</div><div><h2>We confirm and prepare</h2><p>Your order appears in the order desk on the browser where it was placed. The team can update payment and delivery progress.</p></div></div><div class="flow-step"><span>04</span><div class="flow-icon">⌂</div><div><h2>Follow the journey</h2><p>Order progress moves from processing, to packed, to on the way, and finally delivered.</p></div></div><div class="flow-cta"><div><h2>Ready to meet your new favorite?</h2><p>Find the one that feels like you.</p></div><a class="button primary" href="?page=shop#collection">Shop the bags <span>↗</span></a></div></section></main>`;
+  return `<main><section class="page-hero how-hero"><div class="eyebrow">NO GUESSWORK, JUST GOOD BAGS</div><h1>From your screen<br>to your <em>doorstep.</em></h1><p>Here’s the simple flow, so you know exactly what happens after you find your favorite.</p></section><section class="section how-detail"><div class="flow-step"><span>01</span><div class="flow-icon">⌕</div><div><h2>Choose your bag</h2><p>Browse our collection, pick the pieces you love, and add them to your shopping bag.</p></div></div><div class="flow-step"><span>02</span><div class="flow-icon">♡</div><div><h2>Place your order</h2><p>Enter your full name, contact number, email, and delivery address. Choose cash on delivery or e-wallet (GCash / Maya). For e-wallet, send the payment first and enter your reference number at checkout.</p></div></div><div class="flow-step"><span>03</span><div class="flow-icon">✿</div><div><h2>We confirm and prepare</h2><p>Your order appears in the order desk on the browser where it was placed. The team can update payment and delivery progress.</p></div></div><div class="flow-step"><span>04</span><div class="flow-icon">⌂</div><div><h2>Follow the journey</h2><p>Order progress moves from preparing, to packed, to on the way, and finally delivered.</p></div></div><div class="flow-cta"><div><h2>Ready to meet your new favorite?</h2><p>Find the one that feels like you.</p></div><a class="button primary" href="?page=shop#collection">Shop the bags <span>↗</span></a></div></section></main>`;
 }
 
 function contactPage() {
-  return `<main><section class="page-hero contact-hero"><div class="eyebrdow">CONTACT LIKHA LOKAL</div>
+  return `<main><section class="page-hero contact-hero"><div class="eyebrow">CONTACT LIKHA LOKAL</div>
   <h1>We’d love to <em>hear from you.</em></h1><p>Questions about a bag or an order? Reach the group through our contact channels below.</p></section>
   <section class="section contact-page"><div class="contact-grid"><article><span class="contact-icon">☎</span>
   <div class="eyebrow">CALL OR TEXT</div><h2>Talk to our team</h2>
@@ -116,12 +119,24 @@ function cartPage() {
   const items = Object.entries(cart).map(([id, qty]) => ({ product: products.find((product) => product.id === id), qty: Number(qty) })).filter((item) => item.product && item.qty > 0);
   const total = items.reduce((sum, item) => sum + item.product.price * item.qty, 0);
   const rows = items.map(({ product, qty }) => `<div class="cart-row"><div class="cart-thumb" style="--bag:${product.color}"><img src="assets/${escapeHtml(product.image)}" alt=""></div><div class="cart-product"><h3>${escapeHtml(product.name)}</h3><p>${escapeHtml(product.collection)}</p><label class="qty-control">Qty <input type="number" min="1" max="20" value="${qty}" data-qty="${escapeHtml(product.id)}"></label></div><b>${peso(product.price * qty)}</b><button class="remove" type="button" data-remove="${escapeHtml(product.id)}" aria-label="Remove ${escapeHtml(product.name)}">×</button></div>`).join('');
-  return `<main><section class="checkout-page section"><div class="eyebrow">YOUR LITTLE FINDS</div><h1>Your shopping <em>bag.</em></h1>${items.length ? `<div class="checkout-layout"><div class="cart-items"><h2>Your items <span>(${cartCount(cart)})</span></h2>${rows}<a class="text-link continue-link" href="?page=shop#collection">← Keep looking</a></div><div class="checkout-card"><h2>Delivery details</h2><p class="form-intro">Just the essentials so we can get your bag to you.</p><form class="checkout-form" data-checkout><label>Full name<input name="full_name" required autocomplete="name" placeholder="Your name"></label><label>Contact number<input name="phone" required autocomplete="tel" placeholder="09XX XXX XXXX"></label><label>Email address<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label><label>Delivery address<textarea name="address" required autocomplete="street-address" placeholder="House no., street, barangay, city, province"></textarea></label><fieldset><legend>How would you like to pay?</legend><label class="payment-choice"><input type="radio" name="payment" value="Cash on delivery" checked><span>Cash on delivery</span><small>Pay when your order arrives</small></label><label class="payment-choice"><input type="radio" name="payment" value="E-wallet"><span>E-wallet</span><small>Payment instructions can be added by your group</small></label></fieldset><div class="order-total"><span>Order total</span><b>${peso(total)}</b></div><button class="button primary full-button">Place my order <span>↗</span></button><small class="secure-note">♡ Demo orders are saved only in this browser.</small></form></div></div>` : `<div class="empty-state"><div class="empty-icon">♡</div><h2>Your bag is waiting for a little joy.</h2><p>Have a look around and find the piece that feels like you.</p><a class="button primary" href="?page=shop#collection">Explore bags <span>↗</span></a></div>`}</section></main>`;
+  return `<main><section class="checkout-page section"><div class="eyebrow">YOUR LITTLE FINDS</div><h1>Your shopping <em>bag.</em></h1>${items.length ? `<div class="checkout-layout"><div class="cart-items"><h2>Your items <span>(${cartCount(cart)})</span></h2>${rows}<a class="text-link continue-link" href="?page=shop#collection">← Keep looking</a></div><div class="checkout-card"><h2>Delivery details</h2><p class="form-intro">Just the essentials so we can get your bag to you.</p><form class="checkout-form" data-checkout><label>Full name<input name="full_name" required autocomplete="name" placeholder="Your name"></label><label>Contact number<input name="phone" required autocomplete="tel" placeholder="09XX XXX XXXX"></label><label>Email address<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label><label>Delivery address<textarea name="address" required autocomplete="street-address" placeholder="House no., street, barangay, city, province"></textarea></label><fieldset><legend>How would you like to pay?</legend><label class="payment-choice"><input type="radio" name="payment" value="Cash on delivery" checked><span>Cash on delivery</span><small>Pay when your order arrives</small></label><label class="payment-choice"><input type="radio" name="payment" value="E-wallet"><span>E-wallet (GCash / Maya)</span><small>Send payment, then enter your reference no.</small></label></fieldset><div class="ewallet-panel" hidden><b>How to pay by e-wallet</b><ol><li>Open GCash or Maya and choose <i>Send Money</i>.</li><li>Send <b>${peso(total)}</b> to <b>${escapeHtml(EWALLET.number)}</b> (${escapeHtml(EWALLET.name)}).</li><li>Screenshot the receipt and copy the reference number.</li><li>Enter the reference number below, then place your order.</li></ol><label>Reference number<input name="payment_ref" placeholder="e.g. 1234 567 890123"></label></div><div class="order-total"><span>Order total</span><b>${peso(total)}</b></div><button class="button primary full-button">Place my order <span>↗</span></button><small class="secure-note">♡ Demo orders are saved only in this browser.</small></form></div></div>` : `<div class="empty-state"><div class="empty-icon">♡</div><h2>Your bag is waiting for a little joy.</h2><p>Have a look around and find the piece that feels like you.</p><a class="button primary" href="?page=shop#collection">Explore bags <span>↗</span></a></div>`}</section></main>`;
 }
 
+const STAGES = ['Processing', 'Packed', 'On the way', 'Delivered'];
+const STAGE_LABELS = ['Preparing', 'Packed', 'On the way', 'Delivered'];
+
 function thanksPage() {
-  const order = readStorage(storageKeys.lastOrder, null);
-  return `<main><section class="thanks-page"><div class="thanks-flower">✿</div><div class="eyebrow">ORDER RECEIVED</div><h1>Thank you, <em>lovely!</em></h1><p>Your demo order <b>#${escapeHtml(order?.id || '—')}</b> is saved in this browser. In a live shop, the group would confirm payment and delivery with you.</p><div class="thanks-track"><span class="done">✓</span><i></i><span>✦</span><i></i><span>⌂</span><div><small>Order received</small><small>Preparing</small><small>On the way</small></div></div><a class="button primary" href="?page=shop#collection">Back to the collection <span>↗</span></a></section></main>`;
+  const last = readStorage(storageKeys.lastOrder, null);
+  const order = getOrders().find((o) => o.id === last?.id) || last;
+  const idx = Math.max(0, STAGES.indexOf(order?.deliveryStatus));
+  const allDone = idx === STAGES.length - 1;
+  const steps = STAGES.map((_, i) => {
+    const cls = i < idx || allDone ? 'done' : i === idx ? 'current' : '';
+    return `${i ? `<i class="${i <= idx ? 'done' : ''}"></i>` : ''}<span class="${cls}">${cls === 'done' ? '✓' : i + 1}</span>`;
+  }).join('');
+  const ewalletNote = order?.payment === 'E-wallet' && order.paymentStatus === 'Pending'
+    ? `<p class="pay-note">Payment reference <b>${escapeHtml(order.paymentRef || '—')}</b> is waiting for confirmation.</p>` : '';
+  return `<main><section class="thanks-page"><div class="thanks-flower">✿</div><div class="eyebrow">ORDER RECEIVED</div><h1>Thank you, <em>lovely!</em></h1><p>Your order <b>#${escapeHtml(order?.id || '—')}</b> is now <b>${STAGE_LABELS[idx]}</b>.</p>${ewalletNote}<div class="thanks-track">${steps}<div>${STAGE_LABELS.map((l) => `<small>${l}</small>`).join('')}</div></div><a class="button primary" href="?page=shop#collection">Back to the collection <span>↗</span></a></section></main>`;
 }
 
 function adminPage() {
@@ -131,7 +146,7 @@ function adminPage() {
   const delivered = orders.filter((order) => order.deliveryStatus === 'Delivered').length;
   const rows = orders.map((order) => {
     const total = order.items.reduce((sum, item) => sum + item.price * item.qty, 0);
-    return `<tr><td><b>#${escapeHtml(order.id)}</b><small>${escapeHtml(order.createdAt)}</small></td><td><b>${escapeHtml(order.fullName)}</b><small>${escapeHtml(order.phone)} · ${escapeHtml(order.email)}</small><small>${escapeHtml(order.address)}</small></td><td>${order.items.map((item) => `<div>${escapeHtml(item.name)} <small>×${item.qty}</small></div>`).join('')}<b class="line-total">${peso(total)}</b></td><td><span class="status ${order.paymentStatus.toLowerCase()}">${escapeHtml(order.paymentStatus)}</span><small>${escapeHtml(order.payment)}</small></td><td><span class="status delivery">${escapeHtml(order.deliveryStatus)}</span></td><td><form class="status-form" data-status-form="${escapeHtml(order.id)}"><select name="paymentStatus"><option ${order.paymentStatus === 'Pending' ? 'selected' : ''}>Pending</option><option ${order.paymentStatus === 'Paid' ? 'selected' : ''}>Paid</option></select><select name="deliveryStatus">${['Processing', 'Packed', 'On the way', 'Delivered'].map((status) => `<option ${order.deliveryStatus === status ? 'selected' : ''}>${status}</option>`).join('')}</select><button>Save update</button></form></td></tr>`;
+    return `<tr><td><b>#${escapeHtml(order.id)}</b><small>${escapeHtml(order.createdAt)}</small></td><td><b>${escapeHtml(order.fullName)}</b><small>${escapeHtml(order.phone)} · ${escapeHtml(order.email)}</small><small>${escapeHtml(order.address)}</small></td><td>${order.items.map((item) => `<div>${escapeHtml(item.name)} <small>×${item.qty}</small></div>`).join('')}<b class="line-total">${peso(total)}</b></td><td><span class="status ${order.paymentStatus.toLowerCase()}">${escapeHtml(order.paymentStatus)}</span><small>${escapeHtml(order.payment)}${order.paymentRef ? ' · Ref ' + escapeHtml(order.paymentRef) : ''}</small></td><td><span class="status delivery">${escapeHtml(order.deliveryStatus)}</span></td><td><form class="status-form" data-status-form="${escapeHtml(order.id)}"><select name="paymentStatus"><option ${order.paymentStatus === 'Pending' ? 'selected' : ''}>Pending</option><option ${order.paymentStatus === 'Paid' ? 'selected' : ''}>Paid</option></select><select name="deliveryStatus">${['Processing', 'Packed', 'On the way', 'Delivered'].map((status) => `<option ${order.deliveryStatus === status ? 'selected' : ''}>${status}</option>`).join('')}</select><button>Save update</button></form></td></tr>`;
   }).join('');
   return `<main><section class="admin-page section"><div class="admin-heading"><div><div class="eyebrow">LIKHA TEAM · ORDER DESK</div><h1>Orders, <em>at a glance.</em></h1><p>Track demo payment and delivery progress saved in this browser.</p></div><span class="admin-badge">DEMO ADMIN</span></div><div class="admin-stats"><div><span>All orders</span><b>${orders.length}</b><small>Saved in this browser</small></div><div><span>Awaiting payment</span><b>${pending}</b><small>Needs a check-in</small></div><div><span>On the way</span><b>${inTransit}</b><small>Out for delivery</small></div><div><span>Delivered</span><b>${delivered}</b><small>Happy arrivals</small></div></div><div class="admin-table-wrap"><div class="table-title"><h2>Recent orders</h2><span>${orders.length} total</span></div>${orders.length ? `<table class="orders-table"><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>ITEMS</th><th>PAYMENT</th><th>DELIVERY</th><th>UPDATE STATUS</th></tr></thead><tbody>${rows}</tbody></table>` : `<div class="admin-empty"><span>✿</span><h3>No demo orders yet</h3><p>Orders placed in this browser will appear here.</p><a class="text-link" href="?page=shop#collection">Preview the shop →</a></div>`}</div><p class="admin-footnote">Static demo only: each visitor has a separate order list in their own browser. No orders are sent to the group.</p></section></main>`;
 }
@@ -189,6 +204,17 @@ app.addEventListener('click', (event) => {
 });
 
 app.addEventListener('change', (event) => {
+  if (event.target.name === 'payment') {
+    const panel = document.querySelector('.ewallet-panel');
+    if (panel) {
+      const isEwallet = event.target.value === 'E-wallet';
+      panel.hidden = !isEwallet;
+      panel.querySelector('input').required = isEwallet;
+    }
+  }
+});
+
+app.addEventListener('change', (event) => {
   const quantityInput = event.target.closest('[data-qty]');
   if (!quantityInput) return;
   const cart = getCart();
@@ -216,6 +242,7 @@ app.addEventListener('submit', (event) => {
       email: form.get('email').trim(),
       address: form.get('address').trim(),
       payment: form.get('payment'),
+      paymentRef: (form.get('payment_ref') || '').trim(),
       paymentStatus: 'Pending',
       deliveryStatus: 'Processing',
       items,
@@ -246,3 +273,8 @@ app.addEventListener('submit', (event) => {
 function renderCurrentPage() {
   app.innerHTML = header(activePage) + (pageRenderers[page] || notFoundPage)() + footer();
 }
+
+// Live-update the thank-you tracker when the admin saves a status (e.g. from another tab)
+window.addEventListener('storage', (e) => {
+  if (page === 'thanks' && e.key === storageKeys.orders) renderCurrentPage();
+});

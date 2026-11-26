@@ -1,0 +1,9 @@
+/* E-wallet panel + 4-stage order tracker (load after style.css) */
+.thanks-track{grid-template-columns:35px 1fr 35px 1fr 35px 1fr 35px}
+.thanks-track>span.current{background:#e5d3ea;color:#695079;box-shadow:0 0 0 3px #f1e8f4}
+.thanks-track i.done{background:#695079}
+.ewallet-panel{background:#fff;border:1px solid #e9e2e3;padding:13px;margin:10px 0;font-size:10px;line-height:1.7;color:#675e64}
+.ewallet-panel[hidden]{display:none}
+.ewallet-panel ol{margin:6px 0 8px;padding-left:16px}
+.ewallet-panel label{display:block;font-weight:600;margin-top:8px}
+.pay-note{margin-top:10px!important;color:#967542!important}
