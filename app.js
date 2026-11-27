@@ -41,7 +41,7 @@ function header(active = '') {
   const count = cartCount(getCart());
   const activeLink = (name) => active === name ? 'active' : '';
   return `<div class="announcement">A little joy in every carry <span>✦</span> Meet the Likha Lokal collections</div>
-    <header class="site-header"><a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.png" alt="Likha Lokal emblem"><span>Likha Lokal<small>BAG COLLECTION</small></span></a>
+    <header class="site-header" style="position:sticky;top:0;z-index:50;background:#fff"><a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.png" alt="Likha Lokal emblem"><span>Likha Lokal<small>BAG COLLECTION</small></span></a>
       <nav><a class="${activeLink('home')}" href="index.html">Home</a><a class="${activeLink('about')}" href="?page=about">About us</a><a class="${activeLink('shop')}" href="?page=shop#collection">Products</a><a class="${activeLink('benefits')}" href="?page=benefits">Features</a><a class="${activeLink('how')}" href="?page=how">How to order</a><a class="${activeLink('contact')}" href="?page=contact">Contact</a></nav>
       <div class="header-actions"><a class="admin-link" href="?page=admin">Admin</a><a class="cart-link" href="?page=cart">Bag <span class="cart-count">${count}</span></a><button class="menu-toggle" aria-label="Open menu" data-menu-toggle>☰</button></div>
     </header>`;
